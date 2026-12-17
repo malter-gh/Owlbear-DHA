@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title data-i18n="app.title">DHA · Adversaries &amp; Encounters</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {"imports":{"@owlbear-rodeo/sdk":"https://cdn.jsdelivr.net/npm/@owlbear-rodeo/sdk@3.1.0/+esm"}}
+  </script>
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <div id="app" class="app" aria-live="polite">
+    <header class="topbar">
+      <div class="brand"><img class="brand-logo" src="./compatible_with_DH_logos-09.png" alt=""><div><strong data-i18n="app.brand">DAGGERHEART</strong><small data-i18n="app.subtitle">ADVERSARY Manager</small></div></div>
+      <nav class="modes" aria-label="Adversaries, encounters and battle modes" data-i18n-aria-label="a11y.modes">
+        <button class="mode active" data-mode="adversaries" data-i18n="sectionTab.adversaries">Adversaries</button>
+        <button class="mode" data-mode="templates" data-i18n="sectionTab.templates">Encounter</button>
+        <button class="mode" data-mode="battle" data-i18n="mode.battle">Battle</button>
+      </nav>
+      <div class="top-actions"><button id="backup-export" class="icon-btn save-icon" data-i18n-title="button.backupExportTitle" data-i18n-aria-label="button.backupExportTitle" title="Vollständiges Backup exportieren" aria-label="Vollständiges Backup exportieren"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12l4 4v14H3V3h2zm2 0v6h10V3M7 21v-8h10v8"/></svg><span class="backup-arrow" aria-hidden="true">↓</span></button><label class="icon-btn file-button save-icon" data-i18n-title="button.backupImportTitle" title="Vollständiges Backup importieren" aria-label="Vollständiges Backup importieren" data-i18n-aria-label="button.backupImportTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12l4 4v14H3V3h2zm2 0v6h10V3M7 21v-8h10v8"/></svg><span class="backup-arrow" aria-hidden="true">↑</span><input id="backup-import" type="file" accept="application/json,.json" hidden></label><select id="language-select" class="language-select" aria-label="Language" data-i18n-aria-label="a11y.language"><option value="de">DE</option><option value="en">EN</option></select></div>
+    </header>
+    <main>
+      <section id="adversaries-view" class="view active">
+        <div id="adversaries-section" class="section active">
+          <div class="toolbar"><label class="search">⌕ <input id="adversary-search" data-i18n-placeholder="search.adversaries" placeholder="Adversaries suchen…" type="search"></label><select id="adversary-type-filter" data-i18n-aria-label="template.filterType" aria-label="Nach Rolle filtern"><option value="" data-i18n="template.allTypes">Alle Rollen</option></select><select id="adversary-tier-filter" data-i18n-aria-label="template.filterTier" aria-label="Nach Tier filtern"><option value="" data-i18n="template.allTiers">Alle Tiers</option></select><select id="adversary-sort" data-i18n-aria-label="adversary.sortLabel" aria-label="Adversaries sortieren"><option value="newest-first" data-i18n="adversary.sortNewestFirst">Neueste zuerst</option><option value="newest-last" data-i18n="adversary.sortNewestLast">Neueste zuletzt</option><option value="name-asc" data-i18n="adversary.sortNameAsc">Alphabetisch A→Z</option><option value="name-desc" data-i18n="adversary.sortNameDesc">Alphabetisch Z→A</option><option value="difficulty-asc" data-i18n="adversary.sortDifficultyAsc">Difficulty aufsteigend</option><option value="difficulty-desc" data-i18n="adversary.sortDifficultyDesc">Difficulty absteigend</option></select><div class="toolbar-actions"><button id="import-adversaries" class="quiet icon-only" data-i18n-title="button.import" data-i18n-aria-label="button.import" title="JSON importieren" aria-label="JSON importieren"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 17v4h14v-4"/></svg></button><input id="adversary-file" type="file" accept="application/json,.json" hidden><button id="add-adversary" class="primary icon-only add-icon" data-i18n-title="button.addAdversary" data-i18n-aria-label="button.addAdversary" title="Adversary hinzufügen" aria-label="Adversary hinzufügen">+</button></div></div>
+          <div id="adversary-list" class="entity-list"></div>
+        </div>
+      </section>
+      <section id="templates-view" class="view">
+        <div class="section active">
+          <div class="toolbar"><label class="search">⌕ <input id="template-search" data-i18n-placeholder="search.templates" placeholder="Vorlagen suchen…" type="search"></label><div class="toolbar-actions"><button id="import-templates" class="quiet icon-only import-icon" data-i18n-title="button.importTemplate" data-i18n-aria-label="button.importTemplate" title="Encounter importieren" aria-label="Encounter importieren"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 17v4h14v-4"/></svg></button><input id="template-file" type="file" accept="application/json,.json" hidden><button id="add-template" class="primary icon-only add-icon" data-i18n-title="button.addEncounter" data-i18n-aria-label="button.addEncounter" title="Encounter hinzufügen" aria-label="Encounter hinzufügen">+</button></div></div>
+          <div id="template-list" class="entity-list"></div>
+        </div>
+      </section>
+      <section id="encounter-view" class="view">
+        <div id="encounter-empty" class="empty-state"><span class="empty-mark">✦</span><h2 data-i18n="encounter.emptyTitle">Kein aktiver Encounter</h2><p data-i18n="encounter.emptyText">Starte eine Encounter-Vorlage aus der Bibliothek.</p></div>
+        <div id="encounter-active" hidden>
+          <div class="encounter-heading"><div><h1 id="active-title"></h1></div><div class="encounter-actions"><button id="stop-encounter" class="quiet danger icon-only exit-icon" data-i18n-title="button.stopEncounter" data-i18n-aria-label="button.stopEncounter" title="Encounter beenden" aria-label="Encounter beenden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h6a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-6M10 17l5-5-5-5m5 5H3"/></svg></button></div></div>
+          <div id="encounter-blocks" class="encounter-track"></div>
+        </div>
+      </section>
+    </main>
+    <footer><span id="status" role="status" data-i18n="status.ready">Bereit</span><div id="fear-tracker" class="fear-tracker" role="group" aria-label="Fear" data-i18n-aria-label="a11y.fear"></div><span id="room-label"></span></footer>
+  </div>
+  <dialog id="editor-dialog"></dialog>
+  <dialog id="chooser-dialog"></dialog>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "Daggerheart Adversary Manager",
+  "version": "0.1.0",
+  "manifest_version": 1,
+  "description": "GM-Tool to manage Adversaries (and Encounter) in Daggerheart.",
+  "action": {
+    "title": "Daggerheart Adversaries",
+    "icon": "http://localhost:3000/extension/icon.png",
+    "popover": "http://localhost:3000/extension/index.html",
+    "height": 600,
+    "width": 720
+  }
+}
