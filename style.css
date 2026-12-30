@@ -469,11 +469,26 @@ main {
   font-weight:800
 }
 
-.adversary-context {
-  display:flex;
+.entity-main>.adversary-context {
+  display:grid;
+  grid-template-columns:minmax(0, 2fr) auto minmax(0, 1fr);
   align-items:baseline;
   gap:8px;
   margin-top:6px
+}
+
+.adversary-card .entity-main {
+  grid-column:1/-1
+}
+
+.adversary-card .entity-tools {
+  position:absolute;
+  top:11px;
+  right:13px
+}
+
+.adversary-card .adversary-toggle {
+  padding-right:78px
 }
 
 .adversary-context .entity-sub {
@@ -484,9 +499,13 @@ main {
   min-width:0
 }
 
+.adversary-experiences {
+  overflow-wrap:anywhere
+}
+
 .adversary-context-separator {
-  color:var(--muted);
-  font-size:11px
+  align-self:stretch;
+  border-left:1px solid #44424d
 }
 
 .adversary-details {
